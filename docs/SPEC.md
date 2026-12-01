@@ -4,6 +4,15 @@
 `session` 与正整数 `turn` 必须一起出现。只有运营角色可以显式回放 `at`。时间为 UTC Unix 秒，区间左闭右开。
 请求中的角色字段不参与授权。HTTP 角色由凭证分配，CLI 的 `--role` 由已获本地数据库访问权限的操作员传入。
 
+回执在 `items`（按整件估算的装车单）之外包含 `moving_checklist`（同值别名 `moving_plan`）：`status` 为 `ready-to-execute` 或 `manual-review`；`lines` 按装车序给出每件家具的 `mode`（`whole`/`disassembled`）、同意状态、通道/容量/时段 `fit` 证据、拆运 `parts` 清单与中文 `work_steps`；`blocked_lines` 交代无已授权可行搬法的家具；`system_decision.cabinet_choices` 记录两种搬法的对比与系统裁决码。
+
+搬运规划的上下文与档案扩展（均为可选，缺省走整搬规则）：
+
+- `context.resident_consent`（布尔）或 `context.consent`（`{记录id: true}` 映射、id 列表或布尔）表示住户对拆装的授权；拆运必须命中授权，否则不派拆卸。
+- `context.vehicle_id` 标识本趟唯一车辆；`vehicle_volume`/`vehicle_mass`/`door_width_cm` 同时用于整件与拆件的同车容量校验。
+- 档案 `meta.disassembly` 为对象：`parts`（每项含 `name`、`quantity`、`volume_l`、`mass_kg`、`pass_cm`）、`take_down_seconds`、`assemble_seconds`、`carry_seconds`（缺省按部件数×配置）、`whole_carry_seconds`、`consent_required`（缺省 true）、`kind`。
+- 规划参数位于发布档案 `config.moving_plan`：`large_volume_l`、`whole_base_seconds`、`whole_per_kg_seconds`、`part_carry_seconds_per_part`、`min_extra_items_to_switch`。
+
 `GET /healthz` 返回健康状态和当前发布游标。`GET /routes` 列出所有路由。
 `POST /load-plan/batch` 接收最多 30 个无会话请求，返回逐条结果与汇总。
 `POST /load-plan/inspect` 返回查询归一、来源、许可过滤、召回和排序的统计，需要运营角色。

@@ -112,7 +112,22 @@
           "mass_kg": 70,
           "lift_width_cm": 85,
           "short_side_cm": 98,
-          "zone": "inner-west"
+          "zone": "inner-west",
+          "disassembly": {
+            "kind": "cabinet",
+            "consent_required": true,
+            "take_down_seconds": 900,
+            "assemble_seconds": 0,
+            "carry_seconds": 360,
+            "whole_carry_seconds": 420,
+            "parts": [
+              {"name": "实木柜门", "quantity": 2, "volume_l": 90, "mass_kg": 16, "pass_cm": 80},
+              {"name": "柜体侧板", "quantity": 2, "volume_l": 70, "mass_kg": 14, "pass_cm": 82},
+              {"name": "层板", "quantity": 4, "volume_l": 18, "mass_kg": 4, "pass_cm": 70},
+              {"name": "背板", "quantity": 1, "volume_l": 28, "mass_kg": 6, "pass_cm": 84},
+              {"name": "五金配件袋", "quantity": 1, "volume_l": 2, "mass_kg": 2, "pass_cm": 10}
+            ]
+          }
         }
       },
       {

@@ -1,0 +1,216 @@
+{
+  "actor": "lift-desk",
+  "roles": [
+    "logistics"
+  ],
+  "clock": 12000,
+  "effective": 9600,
+  "request": {
+    "text": "solid wood furniture",
+    "context": {
+      "window": [
+        12200,
+        15600
+      ],
+      "requested": 1,
+      "zone": "inner-west",
+      "required": [
+        "blanket"
+      ],
+      "vehicle_id": "route-van-07",
+      "vehicle_volume": 1500,
+      "vehicle_mass": 200,
+      "door_width_cm": 100,
+      "resident_consent": true
+    },
+    "limit": 10
+  },
+  "initial": {
+    "records": [
+      {
+        "id": "trip-wardrobe",
+        "label": "Solid wood wardrobe",
+        "group": "storage",
+        "text": "Solid wood furniture wardrobe, dismantlable large cabinet",
+        "tags": [
+          "wood",
+          "cabinet"
+        ],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "capacity": 1,
+          "reserved": 0,
+          "handles": [
+            "blanket"
+          ],
+          "slot": [
+            12300,
+            15300
+          ],
+          "collection_code": "W27",
+          "volume_l": 810,
+          "mass_kg": 84,
+          "lift_width_cm": 100,
+          "short_side_cm": 96,
+          "zone": "inner-west",
+          "disassembly": {
+            "kind": "cabinet",
+            "consent_required": true,
+            "take_down_seconds": 900,
+            "assemble_seconds": 0,
+            "carry_seconds": 360,
+            "whole_carry_seconds": 420,
+            "parts": [
+              {"name": "实木柜门", "quantity": 2, "volume_l": 90, "mass_kg": 16, "pass_cm": 84},
+              {"name": "柜体侧板", "quantity": 2, "volume_l": 70, "mass_kg": 14, "pass_cm": 82},
+              {"name": "层板", "quantity": 4, "volume_l": 18, "mass_kg": 4, "pass_cm": 70},
+              {"name": "背板", "quantity": 1, "volume_l": 28, "mass_kg": 6, "pass_cm": 84},
+              {"name": "五金配件袋", "quantity": 1, "volume_l": 2, "mass_kg": 2, "pass_cm": 10}
+            ]
+          }
+        }
+      },
+      {
+        "id": "trip-bench",
+        "label": "Solid wood bench",
+        "group": "seating",
+        "text": "Solid wood furniture bench",
+        "tags": [
+          "wood"
+        ],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "capacity": 2,
+          "reserved": 0,
+          "handles": [
+            "blanket"
+          ],
+          "slot": [
+            12000,
+            13600
+          ],
+          "collection_code": "W28",
+          "volume_l": 450,
+          "mass_kg": 35,
+          "lift_width_cm": 110,
+          "short_side_cm": 80,
+          "zone": "inner-west"
+        }
+      },
+      {
+        "id": "trip-lamp",
+        "label": "Solid wood lamp stand",
+        "group": "lighting",
+        "text": "Solid wood furniture lamp stand",
+        "tags": [
+          "wood"
+        ],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "capacity": 2,
+          "reserved": 0,
+          "handles": [
+            "blanket"
+          ],
+          "slot": [
+            12400,
+            14400
+          ],
+          "collection_code": "X20",
+          "volume_l": 180,
+          "mass_kg": 15,
+          "lift_width_cm": 90,
+          "short_side_cm": 54,
+          "zone": "inner-west"
+        }
+      },
+      {
+        "id": "trip-stool",
+        "label": "Solid wood low stool",
+        "group": "seating",
+        "text": "Solid wood furniture low stool",
+        "tags": [
+          "wood"
+        ],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "capacity": 2,
+          "reserved": 0,
+          "handles": [
+            "blanket"
+          ],
+          "slot": [
+            12500,
+            14000
+          ],
+          "collection_code": "G11",
+          "volume_l": 90,
+          "mass_kg": 6,
+          "lift_width_cm": 90,
+          "short_side_cm": 38,
+          "zone": "inner-west"
+        }
+      },
+      {
+        "id": "trip-shelf",
+        "label": "Solid wood wall shelf",
+        "group": "storage",
+        "text": "Solid wood furniture wall shelf",
+        "tags": [
+          "wood"
+        ],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "capacity": 2,
+          "reserved": 0,
+          "handles": [
+            "blanket"
+          ],
+          "slot": [
+            12600,
+            14200
+          ],
+          "collection_code": "G12",
+          "volume_l": 80,
+          "mass_kg": 8,
+          "lift_width_cm": 80,
+          "short_side_cm": 40,
+          "zone": "inner-west"
+        }
+      }
+    ],
+    "rules": [],
+    "signals": [],
+    "campaigns": [],
+    "exposures": [],
+    "config": {
+      "moving_plan": {
+        "large_volume_l": 500,
+        "whole_base_seconds": 120,
+        "whole_per_kg_seconds": 2,
+        "part_carry_seconds_per_part": 45,
+        "min_extra_items_to_switch": 1
+      }
+    }
+  },
+  "expected": {
+    "checklist_status": "ready-to-execute",
+    "disassembled": "trip-wardrobe",
+    "whole": ["trip-bench", "trip-lamp", "trip-stool", "trip-shelf"]
+  }
+}

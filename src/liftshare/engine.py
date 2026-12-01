@@ -11,6 +11,7 @@ from .vehicle_windows import service as recall
 from .lift_capacity import service as gate
 from .route_diversity import service as order
 from .loading_sheet import service as dispatch
+from .moving_plan import build_moving_checklist
 
 
 @dataclass
@@ -50,6 +51,10 @@ class SearchSession:
         traced = recall.compare_recall(self.normalized,self.shortlist)
         traced.update(index_digest=recall.index_identity(self.collection,self.eligible))
         output,next_hint = dispatch.finalize(self.normalized,self.results(),self.collection,self.snapshot,traced,self.exclusions)
+        moving_checklist = build_moving_checklist(
+            self.normalized, self.results(), self.shortlist, self.collection, self.snapshot)
+        output['moving_checklist'] = moving_checklist
+        output['moving_plan'] = moving_checklist
         ticket_id = dispatch.receipt_identity(self.requirements,self.normalized,self.snapshot.pickup_revision)
         checkpoint = dispatch.seal_receipt(output,ticket_id)
         dialogue = self.normalized.session
